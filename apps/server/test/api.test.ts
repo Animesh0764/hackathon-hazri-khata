@@ -195,6 +195,28 @@ describe("speak → interpret → confirm → save → statement", () => {
   });
 });
 
+describe("summary", () => {
+  it("shows today's mark and money owed for each worker", async () => {
+    const { app, id } = await setupShop();
+    await app.inject({
+      method: "POST",
+      url: "/api/entries/batch",
+      ...json({ today: TODAY, entries: [{ workerId: id("Raju"), type: "present", date: TODAY }] }),
+    });
+    const s = (await app.inject(`/api/summary?today=${TODAY}`)).json();
+    expect(s.today).toBe(TODAY);
+    expect(
+      s.workers.map((w: { name: string; todayMark: string | null }) => [w.name, w.todayMark]),
+    ).toEqual([
+      ["Raju", "present"],
+      ["Sunita", null],
+      ["Mohan", null],
+    ]);
+    // Raju: one day ₹600, opening advance ₹1,500 → capped at 50% → ₹300 recovered → ₹300 net
+    expect(s.workers[0].netPaise).toBe(30000);
+  });
+});
+
 describe("ledger rules on save", () => {
   it("refuses future dates, unknown workers and money without an amount", async () => {
     const { app, id } = await setupShop();

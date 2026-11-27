@@ -1,4 +1,4 @@
-import { ATTENDANCE_TYPES, MONEY_TYPES, monthOf } from "@hk/domain";
+import { ATTENDANCE_TYPES, effectiveEntries, isAttendance, MONEY_TYPES, monthOf } from "@hk/domain";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import type { AppDeps } from "../app";
@@ -117,6 +117,36 @@ export async function entryRoutes(app: FastifyInstance, deps: AppDeps) {
     try {
       const entry = voidEntry(deps.store, (req.params as { id: string }).id);
       return reply.code(201).send({ entry });
+    } catch (err) {
+      return sendError(reply, err);
+    }
+  });
+
+  /** Home screen: each worker's mark for today and what they are owed so far this month. */
+  app.get("/api/summary", async (req, reply) => {
+    try {
+      const q = parse(z.object({ today: ISODateSchema.optional() }), req.query);
+      const today = resolveToday(q.today);
+      const lang = deps.store.getBusiness()?.language ?? "hi";
+      const effective = effectiveEntries(deps.store.entriesFor());
+      const workers = deps.store.listWorkers().map((w) => {
+        const mark = effective.find(
+          (e) => e.workerId === w.id && e.date === today && isAttendance(e.type),
+        );
+        const { statement } = statementFor(deps.store, w, monthOf(today), today, lang);
+        return {
+          id: w.id,
+          name: w.name,
+          nicknames: w.nicknames,
+          weeklyOff: w.weeklyOff,
+          shareToken: w.shareToken,
+          currentRate: w.currentRate,
+          todayMark: mark?.type ?? null,
+          netPaise: statement.netPaise,
+          grossPaise: statement.grossPaise,
+        };
+      });
+      return { today, business: deps.store.getBusiness() ?? null, workers };
     } catch (err) {
       return sendError(reply, err);
     }
