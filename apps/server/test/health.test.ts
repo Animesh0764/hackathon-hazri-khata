@@ -28,7 +28,9 @@ describe("health & capabilities", () => {
   });
 
   it("turns providers on when real keys are present", async () => {
-    const { app } = await testApp({ ANTHROPIC_API_KEY: "sk-ant-test", SARVAM_API_KEY: "sv-test" });
+    const { app } = await testApp({
+      env: { ANTHROPIC_API_KEY: "sk-ant-test", SARVAM_API_KEY: "sv-test" },
+    });
     const res = await app.inject({ method: "GET", url: "/api/capabilities" });
     expect(res.json()).toMatchObject({ stt: { server: true }, llm: true });
   });
