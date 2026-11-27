@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    image: hazri-khata:local
+    ports:
+      - "3000:3000"
+    # Works without a .env file; copy .env.example to .env to enable optional providers.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_PATH: /data/hazri.db
+    volumes:
+      - hk-data:/data
+    restart: unless-stopped
+
+volumes:
+  hk-data:

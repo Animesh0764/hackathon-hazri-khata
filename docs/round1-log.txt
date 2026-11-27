@@ -1,0 +1,127 @@
+WISPR HACKOS — "INDIA RUNS ON VOICE" — ROUND 1 LOG
+Track: Small business
+Product: Hazri Khata — voice ledger for attendance and wages
+Log compiled: 20 Nov 2026
+
+Notes:
+- Unverified figures have been replaced with general wording in this log.
+- Activity 1 as originally submitted said "₹11,800" in the pay example. That was an arithmetic error.
+  The correct figure is ₹10,600 (20×600 + 2×300 − 2,000), and it is used below.
+
+======================================================================
+ACTIVITY 01 — IDEA  (50–500 words)
+======================================================================
+
+The problem:
+Small employers in India track worker attendance, half-days and cash advances in a paper register or from memory. At month-end, working out each worker's pay turns into an argument: "I worked that Sunday," "You already took ₹2,000." There's no record both sides trust. Owners spend hours rebuilding the month, and workers who can't read a register have to accept whatever number they're told.
+
+Who has it, where and how often:
+Near my home, two brothers from Bihar run an ironing stall and wash cars in our housing society. A 20-year-old from their village in Bihar works with them. They speak Magahi and Maithili with each other, Hindi with customers, and keep all accounts in their heads: his days worked, the advances he took, the money he sent home. A very large number of small employers, like dhabas, tailoring units, site contractors and kirana stores, run the same way with a handful of workers. It happens every day and gets worst at payday or when a worker leaves. Digital ledger apps track what customers owe a business, not what the business owes its workers.
+
+The voice-first product:
+Hazri Khata is a voice ledger for attendance and wages, shared by the owner and the workers.
+1. The owner holds one button and speaks naturally: "Raju half day tha, Sunita ko 500 advance diya, Mohan ne Sunday bhi kaam kiya."
+2. It identifies each worker, their attendance status, any amounts, and the type of entry.
+3. It reads the entries back: "Raju half day. Sunita ₹500 advance. Mohan Sunday overtime. Theek hai?" The owner confirms or corrects it by voice. A correction changes the existing entry; it never creates a duplicate.
+4. Every approved entry is saved permanently, with the time, the speaker and a history of any corrections.
+5. Pay is calculated by fixed rules from each worker's own rate. For example, ₹600/day for 20 full days and 2 half-days, minus ₹2,000 in advances, comes to ₹10,600.
+6. Workers listen to their pay statement in their own language and hear exactly how the number was reached, from the same ledger the owner sees.
+
+Why voice comes first:
+Neither side can comfortably use a form. Owners are busy working, often type slowly, and think in mixed languages and local names that dropdowns handle badly. One 5-second sentence replaces several screens of taps. Many workers can't read a payslip but understand a spoken explanation in their mother tongue. For people like the brothers, whose first language isn't supported by today's apps or most speech-recognition tools, speaking isn't just the easiest option; it's the only one. Hazri Khata turns the conversations that already settle wages into a record both sides trust. The AI only understands what was said; it confirms it out loud and never does the maths.
+
+======================================================================
+ACTIVITY 02 — PROMPT  (80–800 words)
+======================================================================
+
+Build "Hazri Khata", a mobile-first web app where a small employer records worker attendance, advances and wages by speaking, and workers hear their pay explained in their own language.
+
+USERS AND LANGUAGES
+Owners of small shops, ironing stalls and dhabas with 2–30 workers. They speak Hindi or Hinglish with Bihari, Bhojpuri or Marathi accents, and mix in English words ("advance", "half day", "overtime"). Workers are often migrants who can't read payslips. Prototype languages: Hindi and Hinglish; show Maithili/Magahi as "coming soon".
+
+TECH
+- Voice input: browser SpeechRecognition (hi-IN, interim results), hold-to-talk mic. Every voice step also has a text box.
+- Understanding: an LLM call that returns strict JSON only. Send it the transcript, today's date and the worker list (names, nicknames).
+- Voice output: speechSynthesis (hi-IN); every spoken line also shown as text.
+- Data: local database, seeded with 3 workers and 3 weeks of entries. The LLM never calculates money; code does.
+
+VOICE FLOW 1 — SETUP (first launch)
+1. Language: big buttons हिंदी / English.
+2. App says: "Namaste! Apna naam aur dukaan ka naam batayiye." Owner: "Main Rakesh, Rakesh Press Wala."
+3. App: "Aapke saath kaun-kaun kaam karta hai, kitna paisa milta hai?" Owner: "Raju 600 roz, Sunita 12 hazaar mahina." Create one card per worker: name (Devanagari + Roman), pay type (daily/monthly/hourly), rate.
+4. Ask only for missing fields, one question at a time.
+5. App: "Kisi ka purana advance baaki hai?" Owner: "Raju ka dedh hazaar." Save as an opening-balance entry.
+6. App reads defaults once: "Sunday chhutti, half day par aadha paisa, mahine ki 1 tareekh ko salary. Theek hai?" Owner says "haan" or changes one.
+7. Read back each card; on "haan", save and go to Home with: "Ho gaya! Ab boliye, aaj kaun aaya?"
+
+VOICE FLOW 2 — DAILY ENTRY (Home)
+1. Home: today's date, large mic button, worker status chips.
+2. Owner holds mic: "Raju half day tha, Sunita ko 500 advance diya, Mohan Sunday ko bhi aaya." Show live transcript.
+3. Extract a list of entries: {worker_id, type: present|absent|half_day|overtime|advance|wage_paid, date, amount, confidence}.
+4. Confirmation sheet: one card per entry, plus spoken read-back: "Raju — half day. Sunita — 500 rupaye advance. Mohan — Sunday overtime. Theek hai?"
+5. Owner says "haan" (save all), "Sunita wala hatao" (drop one) or "nahi, 400 tha" (edit). Buttons for the same actions.
+6. Saved entries update the chips.
+
+VOICE FLOW 3 — QUESTIONS
+Owner: "Raju ka is mahine kitna bana?" App speaks and shows: "Raju: 20 din poore, 2 aadhe, 600 roz = 12,600. Advance 2,000 kata. Dena hai 10,600."
+
+VOICE FLOW 4 — WORKER STATEMENT
+Each worker gets a read-only share link: a big ▶ "Apni tankhwah suniye" button that reads the same breakdown slowly in Hindi, plus the entry list.
+
+WHEN THINGS GO WRONG
+- Noise / empty or very short transcript: "Aawaz saaf nahi aayi, phir se boliye." After 2 failures, open the text box.
+- Low confidence (<0.7) on any field: highlight it amber on the card and ask only about that field: "Sunita ko 500 diya ya 5,000?"
+- Indian number words: parse "dedh hazaar"=1500, "dhai sau"=250, "saadhe paanch sau"=550, "barah hazaar"=12000; always show digits on the card.
+- Accents and name variants: fuzzy-match against names and nicknames. Two matches → ask "Bada Raju ya chhota Raju?" No match → "Sonu list mein nahi hai. Naya worker jodna hai?"
+- Mixed language: accept Hindi/English mixing in one sentence; never ask the owner to switch.
+- Relative dates: "kal", "parson", "Sunday ko" become real dates shown on the card; future dates are rejected.
+- Corrections: "nahi, 400 tha" or "galat, Raju poora din tha" edits the pending card. After saving, a correction creates a new entry that supersedes the old one; the old one stays visible, struck through.
+- Duplicates (same worker, type, amount, date within 10 minutes): "Yeh pehle hi likha hai. Dobara jodna?"
+- Unclear intent (e.g. "500 diya" without advance/salary): ask "Advance tha ya tankhwah?"
+- Mic denied or unsupported browser: show the text box.
+- LLM error or invalid JSON: "Samajh nahi aaya, dobara boliye"; keep transcript editable.
+Nothing is saved without an explicit "haan" or tap.
+
+LEDGER RULES
+- Entries are append-only, with timestamp, original transcript and a supersedes link.
+- Daily pay = rate × full days + rate/2 × half days + overtime days × rate. Monthly pay = salary − (salary/30 × unpaid absences). Subtract advances and opening balance; show every step.
+- Rate changes take an effective date; past months keep old rates.
+
+SCREENS
+Setup, Home, Confirmation sheet, Workers (add/edit), Worker ledger (calendar, entry history, pay breakdown), Worker statement.
+
+OUT OF SCOPE
+Login, payments, WhatsApp, offline mode, multiple businesses.
+
+======================================================================
+ACTIVITY 03 — IMPACT  (50–500 words)
+======================================================================
+
+Who benefits, and roughly how many:
+India's unincorporated businesses (shops, dhabas, tailoring units, ironing stalls, small contractors) employ about 12.8 crore people across 7.9 crore establishments (MoSPI ASUSE 2025). Many of them track wages on paper or from memory. Hazri Khata serves two groups:
+- Owners with 2–30 workers, who spend hours every month rebuilding attendance and advances.
+- Their workers, often migrants like the 20-year-old from Bihar who irons and washes cars in my society alongside two brothers from his village. Many of them can't read a register or a payslip.
+Delhi alone has lakhs of such establishments. My first-year goal is 10,000 owners there, a small fraction of them, and through them about 50,000 workers, assuming an average of 5 workers each.
+
+What changes compared with today:
+- For owners: daily records take a 5-second sentence instead of a notebook nobody updates. Month-end pay is calculated automatically instead of rebuilt from memory. Questions like "Raju ka kitna bana?" get an instant spoken answer. New workplace rules, like paid heatwave breaks, can be followed without redoing the maths by hand.
+- For workers: for the first time, they can hear exactly how their pay was calculated, in their own language and from the same ledger the owner sees. An advance can't be counted twice or forgotten, and corrections stay visible. Payday stops being "trust me" and becomes "here's the record."
+- For both: fewer payday arguments, and less damage to relationships that are often between people from the same village.
+
+How I'd know it worked:
+An 8-week pilot with 20 owners and about 100 workers in one Delhi NCR area:
+- Voice adoption: at least 80% of entries made by voice rather than typing.
+- Habit: owners log entries at least 5 days a week, and at least 70% are still active in week 8.
+- Accuracy: fewer than 10% of entries need correcting at the read-back step. No pay calculation errors in any audited payslip.
+- Time saved: month-end pay calculation drops from about an hour to under 10 minutes, as reported by owners.
+- Worker trust: at least 60% of workers play their statement, and most can repeat their net pay correctly when asked. Payday disputes (self-reported by both sides) fall by half.
+
+The main risk:
+The owner's incentive. The product makes wages transparent, and some owners benefit from records staying vague. If owners don't see value for themselves, workers never get access. To address this, I'd sell it as time saved and fewer arguments for the owner, and make the worker view something the owner switches on.
+A second risk is speech recognition. Accuracy is still weak for heavy regional accents. Every entry is confirmed out loud, so mistakes are caught before they're saved, but repeated corrections could frustrate owners.
+
+----------------------------------------------------------------------
+Sources for figures used
+- MoSPI ASUSE 2025 (12.81 crore workers, 7.92 crore establishments):
+  https://pib.gov.in/PressReleasePage.aspx?PRID=2258362
+  https://www.mospi.gov.in/uploads/latestReleases/latest_release_1778063743760_e338f15d-195f-429f-892d-aa4155c7c4ce_Press_Note_ASUSE_2025_Report-English_%281%29.pdf

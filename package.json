@@ -1,0 +1,28 @@
+{
+  "name": "hazri-khata",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Voice-first attendance and wage ledger for small employers in India",
+  "license": "MIT",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel -r --filter @hk/server --filter @hk/web dev",
+    "build": "pnpm -r --filter @hk/web --filter @hk/server build",
+    "start": "node apps/server/dist/main.js",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "smoke": "bash scripts/smoke.sh",
+    "check": "pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "26.6.11",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
