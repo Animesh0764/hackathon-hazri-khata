@@ -27,9 +27,9 @@ pnpm smoke        # docker build + no-keys boot check
 
 ## Layout
 
-| Path | What |
-|---|---|
+| Path              | What                                                                                                             |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `packages/domain` | Pure TypeScript: number/date/name parsing, Hinglish interpreter, voice dialog state machines, ledger and payroll |
-| `apps/server` | Fastify API + SQLite, serves the built web app |
-| `apps/web` | React app: voice I/O, screens |
-| `docs/PLAN.md` | Scope, research, architecture, phases |
+| `apps/server`     | Fastify API + SQLite, serves the built web app                                                                   |
+| `apps/web`        | React app: voice I/O, screens                                                                                    |
+| `docs/PLAN.md`    | Scope, research, architecture, phases                                                                            |
