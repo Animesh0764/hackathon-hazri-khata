@@ -72,11 +72,26 @@ const mapError = (e: string): SttErrorCode =>
       ? (e as SttErrorCode)
       : "failed";
 
+/** How long a pause ends a tap-to-talk turn (Chrome's own cut-off is ~1s, too short for owners). */
+export const SILENCE_MS = 2200;
+/** Give up if nothing at all is said. */
+export const NOTHING_MS = 8000;
+
 export class WebSpeechEngine implements SttEngine {
   readonly kind = "webspeech" as const;
   private rec: SpeechRecognitionLike | undefined;
+  private timer: ReturnType<typeof setTimeout> | undefined;
 
-  constructor(private readonly Ctor: SRConstructor) {}
+  constructor(
+    private readonly Ctor: SRConstructor,
+    private readonly silenceMs = SILENCE_MS,
+    private readonly nothingMs = NOTHING_MS,
+  ) {}
+
+  private arm(ms: number) {
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.rec?.stop(), ms);
+  }
 
   start(lang: string, h: SttHandlers) {
     this.abort();
@@ -85,14 +100,19 @@ export class WebSpeechEngine implements SttEngine {
     rec.lang = lang;
     rec.interimResults = true;
     rec.maxAlternatives = 3;
-    rec.continuous = false;
+    // keep listening through pauses; we end the turn ourselves after SILENCE_MS of quiet
+    rec.continuous = true;
     // Final text per alternative index, joined across result segments.
     let finals: string[] = [];
     let delivered = false;
     let failed = false;
 
-    rec.onstart = () => h.onStart?.();
+    rec.onstart = () => {
+      this.arm(this.nothingMs);
+      h.onStart?.();
+    };
     rec.onresult = (e) => {
+      this.arm(this.silenceMs);
       let interim = "";
       const next: string[] = [];
       for (let i = 0; i < e.results.length; i++) {
@@ -115,6 +135,7 @@ export class WebSpeechEngine implements SttEngine {
       h.onError(mapError(e.error));
     };
     rec.onend = () => {
+      clearTimeout(this.timer);
       if (!failed && !delivered) {
         delivered = true;
         h.onResult([...new Set(finals.filter(Boolean))]);
@@ -130,10 +151,12 @@ export class WebSpeechEngine implements SttEngine {
   }
 
   stop() {
+    clearTimeout(this.timer);
     this.rec?.stop();
   }
 
   abort() {
+    clearTimeout(this.timer);
     if (!this.rec) return;
     const r = this.rec;
     this.rec = undefined;

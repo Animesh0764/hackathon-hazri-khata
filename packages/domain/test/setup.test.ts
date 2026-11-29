@@ -105,12 +105,30 @@ describe("setup dialog", () => {
   });
 
   it("asks only for what is missing", () => {
-    const { state, said } = run(["Rakesh", "Sonu"]);
+    const { state, said } = run(["Rakesh", "aage", "Sonu"]);
     expect(state.step).toBe("worker_gaps");
     expect(said.at(-1)).toContain("Sonu को कितना पैसा");
     const next = setupReply(state, "500 roz", TODAY);
     expect(next.state.workers[0]).toMatchObject({ payType: "daily", ratePaise: rupees(500) });
     expect(next.state.step).toBe("workers");
+  });
+
+  it("asks for the shop when only a name was said (mic cut off mid-sentence)", () => {
+    const first = setupReply(initialSetup("hi"), "मेरा नाम अनिमेष है", TODAY);
+    expect(first.state.step).toBe("owner");
+    expect(first.state.ownerName).toBe("अनिमेष");
+    expect(first.state.workers).toEqual([]);
+    expect(first.say).toContain("दुकान");
+    const second = setupReply(first.state, "प्रेस और कार धुलाई", TODAY);
+    expect(second.state).toMatchObject({ step: "workers", ownerName: "अनिमेष" });
+    expect(second.state.shopName).toContain("प्रेस");
+    expect(second.state.workers).toEqual([]);
+  });
+
+  it("lets the owner skip the shop name", () => {
+    const first = setupReply(initialSetup("en"), "Animesh", TODAY);
+    const second = setupReply(first.state, "skip", TODAY);
+    expect(second.state).toMatchObject({ step: "workers", ownerName: "Animesh", shopName: "" });
   });
 
   it("repeats the question when it hears nothing useful", () => {
@@ -120,7 +138,7 @@ describe("setup dialog", () => {
   });
 
   it("skips old dues on 'nahi'", () => {
-    const { state } = run(["Rakesh", "Raju 600 roz", "bas", "nahi"]);
+    const { state } = run(["Rakesh", "aage", "Raju 600 roz", "bas", "nahi"]);
     expect(state.step).toBe("rules");
     expect(state.dues).toEqual([]);
   });
@@ -128,6 +146,7 @@ describe("setup dialog", () => {
   it("lets the owner correct a wage during review", () => {
     const { state } = run([
       "Rakesh",
+      "aage",
       "Raju 600 roz, Mohan 500 roz",
       "bas",
       "nahi",
@@ -140,13 +159,14 @@ describe("setup dialog", () => {
   });
 
   it("warns when a daily wage is below the Delhi minimum", () => {
-    const { said } = run(["Rakesh", "Raju 400 roz"]);
+    const { said } = run(["Rakesh", "aage", "Raju 400 roz"]);
     expect(said.at(-1)).toContain("कम से कम मज़दूरी");
   });
 
   it("reads back workers and dues", () => {
     const { state } = run([
       "Rakesh",
+      "aage",
       "Raju 600 roz, Sunita 12 hazaar mahina",
       "bas",
       "Raju ka 1500",

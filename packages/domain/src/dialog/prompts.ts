@@ -38,6 +38,7 @@ const MONTHS_EN = [
 export const PROMPTS = {
   hi: {
     askOwner: "नमस्ते! अपना नाम और दुकान का नाम बताइए।",
+    askShop: (name: string) => `${name} जी, आपकी दुकान या काम का नाम क्या है? नहीं है तो 'आगे' बोलिए।`,
     askWorkers:
       "आपके साथ कौन-कौन काम करता है, और कितना पैसा मिलता है? जैसे: राजू 600 रोज़, सुनीता 12 हज़ार महीना।",
     askMoreWorkers: "और कोई है? नहीं तो 'बस' बोलिए।",
@@ -59,6 +60,8 @@ export const PROMPTS = {
   },
   en: {
     askOwner: "Hello! Tell me your name and your shop's name.",
+    askShop: (name: string) =>
+      `${name}, what's your shop or business called? Say 'skip' if it has none.`,
     askWorkers:
       "Who works with you, and how much are they paid? For example: Raju 600 a day, Sunita 12,000 a month.",
     askMoreWorkers: "Anyone else? Otherwise say 'that's all'.",

@@ -52,8 +52,44 @@ describe("WebSpeechEngine", () => {
       lang: "hi-IN",
       interimResults: true,
       maxAlternatives: 3,
-      continuous: false,
+      continuous: true,
     });
+  });
+
+  it("keeps listening through a short pause and ends the turn after a long one", () => {
+    vi.useFakeTimers();
+    try {
+      const e = new WebSpeechEngine(FakeRecognition, 2000, 8000);
+      const h = handlers();
+      e.start("hi-IN", h);
+      const r = FakeRecognition.last;
+      r.emit([{ isFinal: true, alts: ["मेरा नाम अनिमेष है"] }]);
+      vi.advanceTimersByTime(1500); // owner pauses to think
+      expect(h.onResult).not.toHaveBeenCalled();
+      r.emit([
+        { isFinal: true, alts: ["मेरा नाम अनिमेष है"] },
+        { isFinal: true, alts: ["और मेरी प्रेस की दुकान है"] },
+      ]);
+      vi.advanceTimersByTime(1999);
+      expect(h.onResult).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(1);
+      expect(h.onResult).toHaveBeenCalledWith(["मेरा नाम अनिमेष है और मेरी प्रेस की दुकान है"]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("gives up when nothing is said at all", () => {
+    vi.useFakeTimers();
+    try {
+      const e = new WebSpeechEngine(FakeRecognition, 2000, 8000);
+      const h = handlers();
+      e.start("hi-IN", h);
+      vi.advanceTimersByTime(8000);
+      expect(h.onResult).toHaveBeenCalledWith([]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("streams interim text and delivers final alternates once", () => {

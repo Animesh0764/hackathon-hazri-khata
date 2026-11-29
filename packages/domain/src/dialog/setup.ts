@@ -55,7 +55,7 @@ export function setupPrompt(s: SetupState): string {
   const P = PROMPTS[s.lang];
   switch (s.step) {
     case "owner":
-      return P.askOwner;
+      return s.ownerName ? P.askShop(s.ownerName) : P.askOwner;
     case "workers":
       return s.workers.length ? P.askMoreWorkers : P.askWorkers;
     case "worker_gaps": {
@@ -115,6 +115,10 @@ const DONE_WORDS = new Set([
   "इतने",
 ]);
 
+const SKIP_WORDS = new Set(
+  ["aage", "आगे", "skip", "next", "chhodo", "छोड़ो", "chodo"].map((w) => normalize(w)),
+);
+
 /** Pure step function: current state + what the owner said → next state + what to say. */
 export function setupReply(state: SetupState, text: string, today: ISODate): SetupOutput {
   const tokens = tokenize(normalize(text));
@@ -133,9 +137,17 @@ export function setupReply(state: SetupState, text: string, today: ISODate): Set
 
   switch (state.step) {
     case "owner": {
+      // second turn: we have the name, this reply is the shop (or "skip")
+      if (state.ownerName) {
+        const skip = tokens.every((t) => SKIP_WORDS.has(t) || DONE_WORDS.has(t) || t === ",");
+        const shopName = skip ? "" : parseOwner(`x, ${text}`).shopName;
+        if (!skip && !shopName) return again();
+        return go({ ...state, shopName, step: "workers" });
+      }
       const { ownerName, shopName } = parseOwner(text);
       if (!ownerName) return again();
-      return go({ ...state, ownerName, shopName, step: "workers" });
+      // only a name so far (they paused, or the mic cut them off): ask for the shop next
+      return go({ ...state, ownerName, shopName, step: shopName ? "workers" : "owner" });
     }
 
     case "workers": {

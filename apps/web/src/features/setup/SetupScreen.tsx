@@ -172,8 +172,13 @@ export function SetupScreen() {
         </div>
 
         <section className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4">
+          <h2 className="font-semibold text-slate-700">
+            {state.lang === "hi" ? "आप (मालिक)" : "You (owner)"}
+          </h2>
           <label className="block">
-            <span className="text-slate-500 text-sm">{t.name}</span>
+            <span className="text-slate-500 text-sm">
+              {state.lang === "hi" ? "आपका नाम" : "Your name"}
+            </span>
             <input
               value={state.ownerName}
               onChange={(e) => setState((s) => ({ ...s, ownerName: e.target.value }))}
@@ -181,7 +186,9 @@ export function SetupScreen() {
             />
           </label>
           <label className="block">
-            <span className="text-slate-500 text-sm">{state.lang === "hi" ? "दुकान" : "Shop"}</span>
+            <span className="text-slate-500 text-sm">
+              {state.lang === "hi" ? "दुकान / काम का नाम" : "Shop / business name"}
+            </span>
             <input
               value={state.shopName}
               onChange={(e) => setState((s) => ({ ...s, shopName: e.target.value }))}
@@ -190,6 +197,11 @@ export function SetupScreen() {
           </label>
         </section>
 
+        {state.workers.length > 0 && (
+          <h2 className="px-1 pt-1 font-semibold text-slate-700">
+            {state.lang === "hi" ? "आपके वर्कर" : "Your workers"}
+          </h2>
+        )}
         {state.workers.map((w) => {
           const due = state.dues.find((d) => d.workerKey === w.key)?.amountPaise ?? 0;
           const lowWage =
