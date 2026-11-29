@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hazri Khata — Pitch Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  :root {
+    --ink: #12302b; --brand: #2f6f62; --soft: #e6efec; --muted: #5b6b68; --line: #d5dfdc; --amber: #9a5b00;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink);
+    font-family: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif; }
+  .slide { width: 13.333in; height: 7.5in; padding: 0.6in 0.75in 0.5in; position: relative;
+    page-break-after: always; break-after: page; overflow: hidden; display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .kicker { font-size: 13pt; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+  h1 { font-size: 34pt; line-height: 1.15; margin: .12in 0 .25in; }
+  h2 { font-size: 15pt; margin: 0 0 .08in; color: var(--brand); }
+  p, li { font-size: 15pt; line-height: 1.45; }
+  p { margin: 0 0 .12in; }
+  ul { margin: 0; padding-left: .3in; }
+  li { margin-bottom: .07in; }
+  .small, .small li { font-size: 12pt; }
+  .muted { color: var(--muted); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: .45in; flex: 1; }
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .3in; }
+  .card { background: var(--soft); border-radius: 14px; padding: .22in .26in; }
+  .quote { border-left: 5px solid var(--brand); padding: .05in .2in; font-size: 17pt; margin: .1in 0 .2in; }
+  .big { font-size: 40pt; font-weight: 700; color: var(--brand); line-height: 1.1; }
+  table { border-collapse: collapse; width: 100%; font-size: 12pt; }
+  th, td { text-align: left; padding: .06in .1in; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.35; }
+  th { color: var(--brand); font-weight: 600; }
+  .foot { position: absolute; left: .75in; right: .75in; bottom: .25in; display: flex; justify-content: space-between;
+    font-size: 10pt; color: var(--muted); }
+  .title { justify-content: center; background: var(--ink); color: #fff; }
+  .title h1 { font-size: 54pt; margin: 0; }
+  .title .dev { font-family: "Noto Sans Devanagari"; font-size: 30pt; color: #9fd3c5; margin: .05in 0 .3in; }
+  .title p { font-size: 20pt; max-width: 9.5in; color: #dbe9e5; }
+  .title .foot { color: #9fb5b0; }
+  .flow { display: flex; gap: .15in; align-items: stretch; margin: .15in 0 .25in; }
+  .flow .step { flex: 1; background: var(--soft); border-radius: 12px; padding: .14in .16in; font-size: 12.5pt; line-height: 1.35; }
+  .flow .step b { display: block; color: var(--brand); font-size: 11pt; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .04in; }
+  .hi { font-family: "Noto Sans Devanagari", "Noto Sans"; }
+  .src { font-size: 10.5pt; color: var(--muted); margin-top: auto; }
+  .src a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide title">
+  <div class="kicker" style="color:#9fd3c5">Wispr “India Runs on Voice” · Small business track</div>
+  <h1>Hazri Khata</h1>
+  <div class="dev">हाज़िरी खाता</div>
+  <p>A voice ledger for attendance and wages, shared by small employers and their workers. The owner says
+    one sentence; the worker hears exactly how their pay was worked out.</p>
+  <div class="foot"><span>Animesh Singh (solo)</span><span>github.com/Animesh0764/hackathon-hazri-khata</span></div>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h1>Wages in small businesses run on memory, and payday turns into an argument</h1>
+  <div class="cols">
+    <div>
+      <p>Small employers track attendance, half days and cash advances in a paper register or in their heads.
+        At month end, working out pay means rebuilding the month:</p>
+      <div class="quote hi">“मैंने वो संडे भी काम किया था।” — “तुमने पहले ही 2,000 ले लिए थे।”</div>
+      <p>There is no record both sides trust. Owners lose hours. Workers who can’t read a register accept whatever
+        number they are told.</p>
+    </div>
+    <div class="card">
+      <h2>A real case, in my housing society</h2>
+      <p class="small">Two brothers from Bihar run an ironing stall and wash cars. A 20-year-old from their village
+        works with them. They speak Magahi and Maithili with each other and Hindi with customers.</p>
+      <p class="small">Every day worked, every advance and every rupee sent home is kept in their heads. Nobody writes
+        anything down, because every app they have seen is a form in English.</p>
+      <p class="small">Digital ledger apps track what <i>customers</i> owe a shop, not what the shop owes its
+        <i>workers</i>.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Hazri Khata</span><span>2</span></div>
+</section>
+
+<!-- 3. Solution -->
+<section class="slide">
+  <div class="kicker">The solution</div>
+  <h1>One sentence in, a record both sides trust out</h1>
+  <div class="flow">
+    <div class="step"><b>1 · Speak</b><span class="hi">“राजू हाफ डे था, सुनीता को 500 एडवांस दिया, मोहन संडे को भी आया”</span></div>
+    <div class="step"><b>2 · Understand</b>Finds each worker, what happened, the date and the amount. Hindi, Hinglish or English, in either script.</div>
+    <div class="step"><b>3 · Read back</b>“Raju half day. Sunita ₹500 advance. Mohan extra day. ठीक है?”</div>
+    <div class="step"><b>4 · Confirm</b>“हाँ” saves. “नहीं, 400 था” or “सुनीता वाला हटाओ” corrects it.</div>
+    <div class="step"><b>5 · Listen</b>The worker opens their link and hears their month’s pay explained in Hindi.</div>
+  </div>
+  <div class="cols">
+    <div>
+      <h2>What the owner gets</h2>
+      <ul class="small">
+        <li>Setup by talking: “राजू 600 रोज़, सुनीता 12 हज़ार महीना”, old advances, weekly off.</li>
+        <li>Instant answers: “राजू का इस महीने कितना बना?” spoken back with every step.</li>
+        <li>Pay worked out by fixed rules: daily and monthly pay, half days, extra days, rate changes.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What the worker gets</h2>
+      <ul class="small">
+        <li>A link with one big ▶ button: <span class="hi">“अपनी तनख्वाह सुनिए”</span> (listen to your pay).</li>
+        <li>Corrections stay visible, struck through. An advance can’t be counted twice or forgotten.</li>
+        <li>The AI only understands what was said. Code does the maths, and nothing is saved without a “हाँ”.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Hazri Khata</span><span>3</span></div>
+</section>
+
+<!-- 4. Why voice -->
+<section class="slide">
+  <div class="kicker">Why voice first</div>
+  <h1>For these users, voice isn’t the easy option. It’s the only one.</h1>
+  <div class="cols3">
+    <div class="card"><h2>Owners are working</h2><p class="small">Their hands are on an iron or a car. One 5-second
+      sentence replaces several screens of taps, and they can log it while they work.</p></div>
+    <div class="card"><h2>Forms don’t fit how they talk</h2><p class="small">Mixed languages, local names and
+      nicknames (“Mohan Bihar wala”), and numbers like “डेढ़ हज़ार” or “सवा सौ” break dropdowns. Speech keeps them.</p></div>
+    <div class="card"><h2>Workers listen, not read</h2><p class="small">Many can’t read a payslip but understand a
+      spoken explanation. A pay statement they can hear is one they can check.</p></div>
+  </div>
+  <p style="margin-top:.35in">The conversations that already settle wages happen out loud. Hazri Khata turns those
+    conversations into a record.</p>
+  <div class="foot"><span>Hazri Khata</span><span>4</span></div>
+</section>
+
+<!-- 5. Users & market -->
+<section class="slide">
+  <div class="kicker">Users and market</div>
+  <h1>India’s unincorporated businesses: crores of workers, almost no wage records</h1>
+  <div class="cols">
+    <div>
+      <div class="big">12.81 crore</div>
+      <p>workers in India’s unincorporated non-farm businesses (calendar year 2025)</p>
+      <div class="big">7.92 crore</div>
+      <p>establishments: shops, dhabas, tailoring units, ironing stalls, small contractors</p>
+    </div>
+    <div>
+      <h2>Who it is for</h2>
+      <ul class="small">
+        <li><b>Owners with 2–30 workers</b> who pay daily or monthly wages in cash and give advances.</li>
+        <li><b>Their workers</b>, often migrants, who want to know “मेरा कितना बना, कितना कटा” (how much I earned, how much was deducted).</li>
+      </ul>
+      <h2 style="margin-top:.2in">First-year goal (a target, not a forecast)</h2>
+      <p class="small">10,000 owners in Delhi NCR, and through them about 50,000 workers, assuming 5 workers per
+        owner. That is a small fraction of the establishments in one region.</p>
+    </div>
+  </div>
+  <p class="src">Source: MoSPI, Annual Survey of Unincorporated Sector Enterprises (ASUSE) 2025 —
+    <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2258362">pib.gov.in/PressReleasePage.aspx?PRID=2258362</a></p>
+  <div class="foot"><span>Hazri Khata</span><span>5</span></div>
+</section>
+
+<!-- 6. How it works -->
+<section class="slide">
+  <div class="kicker">How it works</div>
+  <h1>A built-in parser does the work. AI is an optional backup.</h1>
+  <div class="cols">
+    <div>
+      <ol class="small" style="padding-left:.3in">
+        <li><b>Hear.</b> The browser’s speech recognition (hi-IN), with up to 3 alternative transcripts. With a key, Sarvam speech-to-text instead.</li>
+        <li><b>Normalise.</b> Devanagari and Roman script, nuktas, Hindi digits, “₹1,500”, “5k”.</li>
+        <li><b>Read numbers and dates.</b> डेढ़ (1.5×), ढाई (2.5×), साढ़े (+½), सवा (+¼), पौने (−¼) with सौ (hundred), हज़ार (thousand), लाख (lakh); “कल” (yesterday), “परसों” (day before), “संडे को” (on Sunday), “15 तारीख” (the 15th).</li>
+        <li><b>Match names.</b> Phonetic matching across scripts and nicknames. If two workers fit, it asks.</li>
+        <li><b>Build entries.</b> A clause-by-clause interpreter: several workers per sentence, and “Raju aaya, baaki sab nahi aaye” (Raju came, nobody else did) marks everyone.</li>
+        <li><b>Score it.</b> Only below 0.75, and only if a key is set, it asks Claude. The reply is checked against the same schema.</li>
+        <li><b>Confirm by voice, then save</b> to an append-only ledger.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>Pay rules (code, not AI)</h2>
+      <ul class="small">
+        <li>Daily: rate × full days + rate ÷ 2 × half days + extra days.</li>
+        <li>Monthly: salary minus one day’s pay (salary ÷ 30) per unpaid absence.</li>
+        <li>Rates have start dates, so past months keep old rates.</li>
+        <li>Code on Wages (in force since 21 Nov 2025): deductions capped at 50% of the month’s wages, with the rest carried forward and explained.</li>
+        <li>Example: 20 full days + 2 half days at ₹600, minus ₹2,000 advance = <b>₹10,600</b>.</li>
+      </ul>
+      <h2 style="margin-top:.15in">Proof it works</h2>
+      <p class="small">231 automated tests, including 134 example sentences in both scripts (all pass), property
+        tests on the pay rules, and a Docker boot test with no keys.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Hazri Khata</span><span>6</span></div>
+</section>
+
+<!-- 7. Failure handling -->
+<section class="slide">
+  <div class="kicker">When things go wrong</div>
+  <h1>Every failure has a spoken way out</h1>
+  <table>
+    <tr><th style="width:32%">Situation</th><th>What Hazri Khata does</th></tr>
+    <tr><td>Noise, silence, or the owner pauses mid-sentence</td><td>Keeps listening through short pauses; “आवाज़ साफ़ नहीं आई, फिर से बोलिए” (couldn’t hear clearly, say it again). After two misses, the text box moves first.</td></tr>
+    <tr><td>Amount heard two ways</td><td>“सुनीता को 500 दिया या 5,000?” (500 or 5,000?), built from the recogniser’s alternatives.</td></tr>
+    <tr><td>Two workers fit the name</td><td>“बड़ा राजू या छोटा राजू?” (big Raju or little Raju?), using nicknames.</td></tr>
+    <tr><td>Unknown name</td><td>“सोनू लिस्ट में नहीं है। नया वर्कर जोड़ना है?” (Sonu isn’t on the list; add a new worker?), then asks the pay and adds them mid-sentence.</td></tr>
+    <tr><td>“500 दिया” with no type</td><td>“एडवांस था या तनख्वाह?” (was it an advance or wages?)</td></tr>
+    <tr><td>Day already marked, or same advance said twice</td><td>Warns before saving; a new mark replaces the old one and the history stays.</td></tr>
+    <tr><td>Future date, unknown worker, missing amount</td><td>Refused by the server, whatever the client sends.</td></tr>
+    <tr><td>Mic blocked, Firefox, no Hindi voice installed</td><td>Typing does everything voice does; every spoken line is also on screen.</td></tr>
+    <tr><td>AI or speech provider down, slow or not configured</td><td>Falls back to the built-in parser and browser speech; Settings shows “key not set”.</td></tr>
+  </table>
+  <p class="small" style="margin-top:.15in"><b>Rule:</b> nothing is written to the ledger without an explicit “हाँ” (yes) or a tap.</p>
+  <div class="foot"><span>Hazri Khata</span><span>7</span></div>
+</section>
+
+<!-- 8. Dependencies & risks -->
+<section class="slide">
+  <div class="kicker">Third-party dependencies</div>
+  <h1>Each one is optional or replaceable. The core works with none of them paid.</h1>
+  <table>
+    <tr><th style="width:18%">Dependency</th><th style="width:14%">Needed?</th><th style="width:22%">Cost</th><th>Risk, and what happens if it gets expensive or disappears</th></tr>
+    <tr><td>Browser speech recognition (Web Speech API)</td><td>Default</td><td>Free</td><td>Chrome sends audio to Google; Firefox has none; accuracy drops on strong accents. → Text input does everything; Sarvam STT can replace it; on-device Indian ASR (AI4Bharat IndicConformer) is on the roadmap.</td></tr>
+    <tr><td>Browser voice (speechSynthesis)</td><td>Default</td><td>Free</td><td>Hindi voice not installed on some devices. → Every line is shown as text; Sarvam TTS can replace it.</td></tr>
+    <tr><td>Sarvam speech-to-text (saaras)</td><td>Optional</td><td>₹30 per hour of audio</td><td>Price or availability changes. → One interface on the server; switch back to the browser engine with no code change.</td></tr>
+    <tr><td>Sarvam text-to-speech (bulbul)</td><td>Optional</td><td>₹30 per 10,000 characters</td><td>Same as above; read-backs are short.</td></tr>
+    <tr><td>Claude (Anthropic API)</td><td>Optional</td><td>Per token; called only on unclear sentences</td><td>Outage, slowness (6-second timeout) or price rise. → Falls back to the built-in parser’s result or asks the owner to repeat. It never does the maths.</td></tr>
+    <tr><td>SQLite, Node.js, React, Fastify</td><td>Core</td><td>Free, open source</td><td>Low. One file on a volume; easy to back up or move.</td></tr>
+  </table>
+  <p class="src">Sarvam pricing: <a href="https://docs.sarvam.ai/api-reference-docs/getting-started/pricing">docs.sarvam.ai/api-reference-docs/getting-started/pricing</a></p>
+  <div class="foot"><span>Hazri Khata</span><span>8</span></div>
+</section>
+
+<!-- 9. Unit economics -->
+<section class="slide">
+  <div class="kicker">Cost to serve</div>
+  <h1>Free to run by default; a few rupees a month with premium voice</h1>
+  <div class="cols">
+    <div>
+      <h2>Default (no keys)</h2>
+      <p><b>₹0</b> in speech or AI fees per owner. Speech runs in the browser and understanding runs on our parser.
+        The only cost is hosting a small server and a SQLite file.</p>
+      <h2 style="margin-top:.2in">With Sarvam speech (my assumptions)</h2>
+      <ul class="small">
+        <li>5 sentences a day × about 6 seconds × 30 days ≈ 15 minutes of audio ≈ <b>₹7.50</b> a month.</li>
+        <li>5 read-backs a day × about 100 characters × 30 days ≈ 15,000 characters ≈ <b>₹45</b> a month.</li>
+        <li>Worker statements: a few hundred characters each, played a few times a month.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>How it pays for itself</h2>
+      <ul class="small">
+        <li><b>Free tier:</b> browser voice, unlimited entries. This is how owners adopt it.</li>
+        <li><b>Paid tier (later):</b> natural Hindi voice, Maithili and Magahi, WhatsApp statements and backups, for a
+          small fixed monthly price. No per-worker pricing, so owners never hide workers to save money.</li>
+        <li><b>Partners:</b> labour NGOs and wholesalers who want their owner networks paying fairly.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Hazri Khata</span><span>9</span></div>
+</section>
+
+<!-- 10. Launch plan -->
+<section class="slide">
+  <div class="kicker">Launch plan</div>
+  <h1>Start with one neighbourhood, prove it, then spread through owners</h1>
+  <div class="cols3">
+    <div class="card">
+      <h2>Weeks 1–8 · Pilot</h2>
+      <p class="small">20 owners and about 100 workers in one Delhi NCR area: housing-society service stalls, dhabas,
+        tailoring units. I sit with each owner for setup.</p>
+      <p class="small"><b>Targets:</b> at least 80% of entries by voice; at least 70% of owners still active in week 8;
+        fewer than 10% of entries corrected at read-back; at least 60% of workers play their statement.</p>
+    </div>
+    <div class="card">
+      <h2>Months 3–6 · Grow locally</h2>
+      <p class="small">Owner-to-owner referrals in the same market. Workers who hear their statement tell their next
+        employer. Wholesalers and kirana suppliers who already visit these owners every week show it to them.</p>
+    </div>
+    <div class="card">
+      <h2>Months 6–12 · Languages and reach</h2>
+      <p class="small">Maithili and Magahi (the pilot users’ languages) through Sarvam Maithili STT and
+        Indian-language ASR models. Labour NGOs and migrant-worker groups as partners. WhatsApp statement links.</p>
+    </div>
+  </div>
+  <h2 style="margin-top:.3in">The main risk, and the answer</h2>
+  <p class="small">Some owners benefit when records stay vague. So it is sold to owners as time saved and fewer
+    arguments, and the worker view is something the owner chooses to switch on.</p>
+  <div class="foot"><span>Hazri Khata</span><span>10</span></div>
+</section>
+
+<!-- 11. Built so far + roadmap -->
+<section class="slide">
+  <div class="kicker">Built so far, and what’s next</div>
+  <h1>A working prototype today; a dialect-ready product next</h1>
+  <div class="cols">
+    <div>
+      <h2>Working now</h2>
+      <ul class="small">
+        <li>Setup by voice or typing, with editable cards.</li>
+        <li>Daily entries for several workers in one sentence, in both scripts, with read-back and spoken corrections.</li>
+        <li>Clarifying questions, adding a new worker mid-sentence, duplicate and conflict warnings.</li>
+        <li>Pay statements with the 50% deduction cap; spoken answers to “कितना बना?” (how much is owed?).</li>
+        <li>A public worker statement page with Hindi playback.</li>
+        <li><code>docker compose up</code> runs with no keys; optional Sarvam and Claude adapters.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Next</h2>
+      <ul class="small">
+        <li>Maithili and Magahi: Sarvam’s Maithili STT, then a fine-tuned open model on recordings from pilot owners (with consent).</li>
+        <li>Works offline; Android install.</li>
+        <li>WhatsApp statement links and month-end reminders.</li>
+        <li>Final settlement when a worker leaves; weekly pay cycles.</li>
+        <li>Owner login and backup, so the ledger survives a lost phone.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Hazri Khata</span><span>11</span></div>
+</section>
+
+<!-- 12. Team + links -->
+<section class="slide title">
+  <div class="kicker" style="color:#9fd3c5">Team and links</div>
+  <h1 style="font-size:40pt">Animesh Singh — solo builder</h1>
+  <p style="margin-top:.25in">Designed, researched and built end to end for this hackathon: the domain logic,
+    Hinglish parser, voice dialogs, server, web app, tests and Docker setup.</p>
+  <p><b>Code:</b> github.com/Animesh0764/hackathon-hazri-khata<br>
+     <b>Run:</b> <code>docker compose up --build</code> → http://localhost:3000 (no keys needed)</p>
+  <p class="hi" style="font-size:22pt;margin-top:.3in">“बोलिए, आज कौन आया?” <span style="font-family:'Noto Sans';font-size:16pt">(Tell me, who came in today?)</span></p>
+  <div class="foot"><span>Hazri Khata</span><span>12</span></div>
+</section>
+
+</body>
+</html>

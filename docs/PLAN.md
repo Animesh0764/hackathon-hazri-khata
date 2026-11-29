@@ -1,6 +1,6 @@
 # Hazri Khata — Round 2 Build Plan
 
-Status: PLANNING (no code yet) · Written 28 Nov 2026 · Deadline 30 Nov 2026, 11:59 PM IST (one submission only)
+Status: BUILT (Phases 0–5 shipped; this is the plan as written on 28 Nov 2026) · Deadline 30 Nov 2026, 11:59 PM IST (one submission only)
 
 ---
 
