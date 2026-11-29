@@ -114,7 +114,8 @@ export interface ListenResult {
  */
 export function useListen(
   lang: Lang,
-  onHeard: (alternates: string[]) => void,
+  /** may return a promise; the mic shows "thinking" until it settles */
+  onHeard: (alternates: string[]) => void | Promise<void>,
   onFail?: (code: SttErrorCode) => void,
 ): ListenResult {
   const { engine, speaker } = useVoice();
@@ -147,7 +148,10 @@ export function useListen(
         if (!alts.length || !alts[0]?.trim()) return fail("no-speech");
         setFailures(0);
         setState("processing");
-        heardRef.current(alts);
+        void Promise.resolve()
+          .then(() => heardRef.current(alts))
+          .catch(() => {})
+          .finally(() => setState((s) => (s === "processing" ? "idle" : s)));
       },
       onError: (code) => fail(code),
       onEnd: () => setState((s) => (s === "listening" ? "idle" : s)),

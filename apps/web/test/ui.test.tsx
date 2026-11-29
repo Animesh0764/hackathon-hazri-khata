@@ -1,5 +1,5 @@
 import { interpret, startTurn } from "@hk/domain";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { ConfirmSheet } from "../src/features/confirm/ConfirmSheet";
@@ -22,14 +22,29 @@ describe("MicBar", () => {
     expect(onSubmit).toHaveBeenCalledWith(["Raju aaya"], "text");
   });
 
-  it("sends spoken alternates from the mic", () => {
+  it("sends spoken alternates from the mic", async () => {
     const engine = new FakeEngine();
     const onSubmit = vi.fn();
     wrap(<MicBar lang="hi" onSubmit={onSubmit} />, engine);
     fireEvent.pointerDown(screen.getByLabelText("दबाकर बोलिए"));
     expect(screen.getByText("सुन रहे हैं…")).toBeInTheDocument();
     act(() => engine.say("राजू आया", "राजू आय"));
-    expect(onSubmit).toHaveBeenCalledWith(["राजू आया", "राजू आय"], "voice");
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledWith(["राजू आया", "राजू आय"], "voice"));
+  });
+
+  it("gives the mic back after each answer, for the next question", async () => {
+    const engine = new FakeEngine();
+    let finish = () => {};
+    const onSubmit = vi.fn(() => new Promise<void>((r) => (finish = r)));
+    wrap(<MicBar lang="hi" onSubmit={onSubmit} />, engine);
+    const mic = screen.getByLabelText("दबाकर बोलिए");
+    fireEvent.pointerDown(mic);
+    act(() => engine.say("अनिमेष सिंह"));
+    await waitFor(() => expect(mic).toBeDisabled()); // thinking
+    await act(async () => finish());
+    await waitFor(() => expect(mic).toBeEnabled());
+    fireEvent.pointerDown(mic);
+    expect(screen.getByText("सुन रहे हैं…")).toBeInTheDocument();
   });
 
   it("explains a blocked mic and moves typing first", () => {

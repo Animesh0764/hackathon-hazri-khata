@@ -5,7 +5,7 @@ import { useListen } from "../voice/VoiceProvider";
 interface Props {
   lang: Lang;
   /** alternates[0] is the best guess */
-  onSubmit(alternates: string[], source: "voice" | "text"): void;
+  onSubmit(alternates: string[], source: "voice" | "text"): void | Promise<void>;
   busy?: boolean;
   hint?: string;
   onMicFail?(code: string): void;
