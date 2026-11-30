@@ -46,6 +46,11 @@
   .hi { font-family: "Noto Sans Devanagari", "Noto Sans"; }
   .src { font-size: 10.5pt; color: var(--muted); margin-top: auto; }
   .src a { color: var(--muted); }
+  .dense h1 { font-size: 27pt; margin-bottom: .15in; }
+  .dense table { font-size: 10.5pt; }
+  .dense th, .dense td { padding: .04in .08in; line-height: 1.28; }
+  .dense p.small, .dense .small li { font-size: 11pt; line-height: 1.35; }
+  .dense .card { padding: .16in .2in; }
 </style>
 </head>
 <body>
@@ -215,7 +220,7 @@
 </section>
 
 <!-- 8. Dependencies & risks -->
-<section class="slide">
+<section class="slide dense">
   <div class="kicker">Third-party dependencies</div>
   <h1>Each one is optional or replaceable. The core works with none of them paid.</h1>
   <table>
@@ -224,35 +229,43 @@
     <tr><td>Browser voice (speechSynthesis)</td><td>Default</td><td>Free</td><td>Hindi voice not installed on some devices. → Every line is shown as text; Sarvam TTS can replace it.</td></tr>
     <tr><td>Sarvam speech-to-text (saaras)</td><td>Optional</td><td>₹30 per hour of audio</td><td>Price or availability changes. → One interface on the server; switch back to the browser engine with no code change.</td></tr>
     <tr><td>Sarvam text-to-speech (bulbul)</td><td>Optional</td><td>₹30 per 10,000 characters</td><td>Same as above; read-backs are short.</td></tr>
-    <tr><td>Claude (Anthropic API)</td><td>Optional</td><td>Per token; called only on unclear sentences</td><td>Outage, slowness (6-second timeout) or price rise. → Falls back to the built-in parser’s result or asks the owner to repeat. It never does the maths.</td></tr>
+    <tr><td>Claude Haiku 5.5 (Anthropic API)</td><td>Optional</td><td>$0.10 per million input tokens, $0.50 per million output tokens</td><td>Outage, slowness (6-second timeout) or price rise. → Falls back to the built-in parser’s result or asks the owner to repeat. Called only on unclear sentences; it never does the maths.</td></tr>
+    <tr><td>Hosting (Render, Docker)</td><td>Core</td><td>$7 a month (Starter) + $0.25 per GB a month of disk</td><td>Any Docker host works; the app is one container and one SQLite file, so moving hosts is a copy.</td></tr>
     <tr><td>SQLite, Node.js, React, Fastify</td><td>Core</td><td>Free, open source</td><td>Low. One file on a volume; easy to back up or move.</td></tr>
   </table>
-  <p class="src">Sarvam pricing: <a href="https://docs.sarvam.ai/api-reference-docs/getting-started/pricing">docs.sarvam.ai/api-reference-docs/getting-started/pricing</a></p>
+  <p class="src">Prices checked 30 Nov 2026. Sarvam: <a href="https://docs.sarvam.ai/api-reference-docs/getting-started/pricing">docs.sarvam.ai/…/pricing</a> (₹1,000 free credits; Bulbul v2 TTS is ₹15 per 10,000 characters) ·
+    Anthropic: <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/…/pricing</a> · Render: <a href="https://render.com/pricing">render.com/pricing</a></p>
   <div class="foot"><span>Hazri Khata</span><span>8</span></div>
 </section>
 
 <!-- 9. Unit economics -->
-<section class="slide">
+<section class="slide dense">
   <div class="kicker">Cost to serve</div>
-  <h1>Free to run by default; a few rupees a month with premium voice</h1>
-  <div class="cols">
+  <h1>₹0 a month by default; about ₹20 a month per owner with premium voice</h1>
+  <div class="cols" style="grid-template-columns:1.35fr 1fr">
     <div>
-      <h2>Default (no keys)</h2>
-      <p><b>₹0</b> in speech or AI fees per owner. Speech runs in the browser and understanding runs on our parser.
-        The only cost is hosting a small server and a SQLite file.</p>
-      <h2 style="margin-top:.2in">With Sarvam speech (my assumptions)</h2>
-      <ul class="small">
-        <li>5 sentences a day × about 6 seconds × 30 days ≈ 15 minutes of audio ≈ <b>₹7.50</b> a month.</li>
-        <li>5 read-backs a day × about 100 characters × 30 days ≈ 15,000 characters ≈ <b>₹45</b> a month.</li>
-        <li>Worker statements: a few hundred characters each, played a few times a month.</li>
-      </ul>
+      <table>
+        <tr><th>Item, for one owner with 3 workers</th><th>Usage per month</th><th>Cost</th></tr>
+        <tr><td>Default: browser speech + our parser</td><td>Everything</td><td><b>₹0</b></td></tr>
+        <tr><td>Sarvam speech-to-text (₹30 an hour, billed per second)</td><td>2 turns a day × ~5 s (sentence + “हाँ”) × 30 = 5 min</td><td>₹2.50</td></tr>
+        <tr><td>Sarvam text-to-speech, read-backs (₹30 per 10,000 characters)</td><td>~105 characters a day × 30 = ~3,200</td><td>₹9.60</td></tr>
+        <tr><td>Sarvam text-to-speech, worker statements</td><td>3 workers × ~150 characters × 4 plays = ~1,800</td><td>₹5.40</td></tr>
+        <tr><td>Claude Haiku 5.5 fallback (unclear sentences only)</td><td>~10 calls × ~500 tokens in, ~200 out</td><td>$0.0015 (well under ₹1)</td></tr>
+        <tr><td><b>Total with premium voice</b></td><td></td><td><b>≈ ₹18</b></td></tr>
+      </table>
+      <p class="small muted" style="margin-top:.1in">Character and token sizes are measured from the app: a 3-worker read-back is 71 characters, a
+        worker’s spoken pay statement is 132–154 characters, and the Claude instructions are 951 characters. Usage per day is my estimate.
+        Worst case for Claude (every sentence sent, with the 2,000-token output cap reached): ~$0.03 a month.</p>
     </div>
     <div class="card">
-      <h2>How it pays for itself</h2>
+      <h2>Server</h2>
+      <p class="small">One Render Starter instance ($7 a month) plus a 1 GB disk ($0.25 a month) runs the prototype. A SQLite ledger for one owner
+        grows by a few kilobytes a month, so one small server can carry many owners once accounts are added.</p>
+      <h2 style="margin-top:.15in">How it pays for itself</h2>
       <ul class="small">
         <li><b>Free tier:</b> browser voice, unlimited entries. This is how owners adopt it.</li>
-        <li><b>Paid tier (later):</b> natural Hindi voice, Maithili and Magahi, WhatsApp statements and backups, for a
-          small fixed monthly price. No per-worker pricing, so owners never hide workers to save money.</li>
+        <li><b>Paid tier (later):</b> natural Hindi voice, Maithili and Magahi, WhatsApp statements and backups, for a small fixed monthly price
+          that covers the ~₹18. No per-worker pricing, so owners never hide workers to save money.</li>
         <li><b>Partners:</b> labour NGOs and wholesalers who want their owner networks paying fairly.</li>
       </ul>
     </div>
