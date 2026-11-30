@@ -18,6 +18,16 @@ docker compose up --build
 
 Open **<http://localhost:3000>** in **Chrome or Edge** and allow the microphone.
 
+Works with any Docker: Docker Desktop (Mac/Windows), Docker Engine (Linux), OrbStack or Colima.
+
+**Or use the start script.** It uses Docker if it is running; otherwise it builds and runs the app with
+**Node.js 22+**, so Docker is not needed at all. It opens the browser when the app is ready.
+
+```bash
+./start.sh        # macOS / Linux
+start.cmd         # Windows
+```
+
 - No `.env` file and no API keys are needed. The browser's built-in speech recognition and voice handle
   speech, and a built-in Hinglish parser understands what was said.
 - A demo business is loaded on first start: *Rakesh Press Wala*, with 3 workers and about 3 weeks of entries.
